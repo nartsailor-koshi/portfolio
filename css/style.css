@@ -17,10 +17,17 @@ img{
 a{
     color: #000000;
 }
-/* 共通背景、ふせん 、ボタン*/
-.wrap{
-
+.container{
+    display: block;
 }
+.header-pc{
+    width: 100%;
+}
+.contain-pc{
+    width: 100%;
+}
+/* 共通背景、ふせん 、ボタン*/
+
 .back {
     background-color: #cccccc;
 }
@@ -31,8 +38,6 @@ a{
     margin: 10px auto;
     padding: 20px;
 }
-
-
 /* スマホ 文字*/
 
 h1 {
@@ -54,9 +59,14 @@ h4{
     text-align: center;
     padding: 20px;
 }
-
+/* media 800↓ */
+@media(max-width: 768px){
+.header-pc{
+    display: none;
+}
+}
 /* ヘッダー */
-.logo img {
+.logo-sp img {
     width: 130px;
 }
 .header-sp {
@@ -97,7 +107,7 @@ h4{
 }
 
 /* 隠れるメニュー */
-.nav {
+.nav-sp {
     position: absolute;
     top: 100%;
     right: 0;
@@ -111,24 +121,24 @@ h4{
     z-index: 5;
 }
 
-.nav ul {
+.nav-sp ul {
     list-style: none;
     padding: 0;
     margin: 0;
 }
 
-.nav li {
+.nav-sp li {
     padding: 15px 0;
 }
-.nav img {
+.nav-sp img {
     width: 40px;
     padding-right: 15px;
 }
-.nav a {
+.nav-sp a {
     color: #000000;
     font-size: 24px;
 }
-#menu-toggle:checked ~ .nav {
+#menu-toggle:checked ~ .nav-sp {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
@@ -222,15 +232,15 @@ h4{
 .work-kind-item a{
     font-size: 20px;
 }
-.work-contain{
+.img-contain{
     position: relative;
 }
-.work-item{
+.img-item{
     position: absolute;
     bottom: 30px;
     right: 20px;    
 }
-.work-contain img {
+.img-contain img {
     border: 1px solid #000;
     width: 320px;
     height: 320px;
@@ -241,7 +251,7 @@ h4{
     color: #ffffff;
     padding: 10px 20px;
     border-radius: 32px;
-    transition: 0.5s cubic-bezier(0.5, 1, 0.89, 1);
+    transition: 0.25s cubic-bezier(0.5, 1, 0.89, 1);
 }
 .btn:hover{
     background-color: #cccccc;
@@ -277,15 +287,18 @@ h4{
     margin: 0 auto;
     padding-top: 30px;
 }
+.greet-item img{
+    width: 250px;
+    margin-left: 55px;
+}
 .form{
-    margin: 30px;
+    text-align: center;
 }
 .btn-form{
     border: 2px solid #000;
     border-radius: 32px;
     background-color: #fff;
     padding: 10px 30px;
-    margin-left: 45px;
 }
 .btn-form:hover{
 
@@ -320,6 +333,7 @@ footer{
         linear-gradient(90deg, #2c8048 2px, transparent 1px);
     background-size: 40px 40px;
     margin-top: 50px;
+    z-index: 999999;
 }
 .copy{
     font-size: 1.25rem;
@@ -328,9 +342,116 @@ footer{
     text-align: center;
     padding: 30px;  
 }
+/* pc */
+@media(min-width: 768px){
 
-@media(min-width: 801px){
+/* 共通 */
+.header-sp{
+    display: none;
+}
+.layout{
+    display: grid;
+    grid-template-columns: 460px 1fr;
+}
+.header-pc{
+    position: fixed;
+}
+.content-pc{
+    grid-column: 2;
+    min-width: 0;   
+}
+/* pc 文字*/
 
-
-    
+h1 {
+    font-size: 6rem;
+    text-align: center;
+    padding-top: 20px;
+}
+h2 {
+    font-size: 5rem;
+    padding: 0 0 0 40px;
+}
+h3 {
+    font-size: 3rem;
+    text-align: center;
+    padding: 20px 0;
+}
+h4{
+    font-size: 2rem;
+    text-align: center;
+    padding: 20px;
+}
+.paper-nav{
+    background-color: #fffdf7;
+    background-image:
+        linear-gradient(#b9d9d0 1px, transparent 1px),
+        linear-gradient(90deg, #b9d9d0 1px, transparent 1px);
+    background-size: 20px 20px;
+    width: 400px;
+    height: 630px;
+    border-radius: 16px;
+    margin: 50px 0 0 50px;
+    padding-top: 30px;
+}
+.logo-flex{
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    padding-left: 20px;
+    margin: 0 0 50px 0 ;
+}
+.logo-pc img{
+    width: 60px;
+}
+.logo-pc a{
+    font-size: 30px;
+}
+.nav-pc{
+    padding-left: 100px;
+}
+.nav-pc img{
+    width: 24px;
+}
+.nav-pc ul{
+    display: flex;
+    flex-direction: column;
+}
+.nav-pc li{
+    margin-bottom: 20px;
+}
+.nav-pc a{
+    font-size: 24px;
+}
+.paper, .paper-pro, .paper-work, .paper-con{
+    width: 1000px;
+    margin: 0 50px 0 0;
+}
+.paper{
+    height: 630px;
+    margin-top: 50px;
+}
+/* work */
+.paper-work{
+    height: 630px;
+}
+.work-contain{
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 20px;
+}
+.img-contain img{
+    width: 400px;
+}
+  /*contact  */
+  .greet-contain{
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+  }
+  .form-contain{
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+  }
 }
